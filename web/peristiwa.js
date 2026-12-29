@@ -1,0 +1,16 @@
+// peristiwa.js — SATU daftar kejadian Chapter 3 Part 1 (detik voiceover). Gambar (animasi.js), bunyi (buat-suara.mjs), dan pemeriksa memakai angka yang sama, jadi bunyi jatuh tepat di frame sentuhan.
+// jenis: kontak = dua benda bersentuhan di layar | gerak = benda bergerak | suasana = ruang. sebab = apa yang terlihat di gambar pada frame itu.
+export const AKHIR = 122.0;
+export const P = {
+  geser: [5.05, 5.75], palu: [22.30, 22.96, 23.62], merah: 34.0, tunjuk: 39.55, bulu: 69.40, geser2: 75.0, garuk: 85.45, jam: 98.6, nyala: 111.80, sapu: [112.95, 113.95], lutut: 109.62, isak: [109.95, 110.55, 111.05, 114.6, 116.0], angin: [48.6, 91.2, 99.9], musikMati: 116.35, spanduk: 118.7,
+};
+export const SIKLUS = 26 / 30;
+export const JALAN = [[52.02, 55.55, 'tanah', .1], [101.70, 104.42, 'daun', .1], [104.42, 106.95, 'daun', .1]];   // [mulai, selesai, permukaan, fase]: Mada pulang; orang itu di daun kering; orang itu ke patok
+export const tapakan = ([a, b, w, f]) => { const o = []; for (let n = Math.ceil((f + .02) * 2); ; n++) { const t = a + (n / 2 - f) * SIKLUS; if (t > b - .05) break; if (t > a + .05) o.push([t, w]); } return o; };
+const E = (t, bunyi, jenis, sebab, o = {}) => ({ t, bunyi, jenis, sebab, ...o });
+export const PERISTIWA = [
+  E(P.geser[0], 'seret', 'gerak', 'patok bergeser di tanah, meninggalkan alur', { lama: .72, k: 1 }), E(P.geser[1], 'tancap', 'kontak', 'patok berhenti dan tertancap', { k: .8 }), E(8.1, 'daun', 'gerak', 'angin di pelepah kelapa', { k: .6 }), E(13.75, 'gores', 'gerak', 'garis batas merah ditarik di peta kebun', { lama: .75 }),
+  ...P.palu.map((t, i) => E(t, 'paluK', 'kontak', 'palu kayu menghantam kepala patok', { k: .85 + .1 * i })), E(32.6, 'kainS', 'gerak', 'Pak Beni tiba di warung', { k: .5 }), E(P.merah, 'senyapT', 'gerak', 'wajah Pak Beni memerah', { k: .6 }), E(37.33, 'daun', 'gerak', 'angin di kebun', { k: .4 }), E(P.tunjuk, 'kainS', 'gerak', 'Pak Beni menunjuk', { k: .8 }), E(P.angin[0], 'daun', 'gerak', 'angin di kebun', { k: .5 }),
+  E(56.0, 'daun', 'gerak', 'pelepah bergoyang di depan bulan', { k: .8 }), E(59.75, 'lumpur', 'gerak', 'kamera turun ke tanah basah', { k: .35 }), E(P.bulu, 'buluB', 'gerak', 'bulu punggung Oyen berdiri'), E(72.6, 'ayam', 'suasana', 'pagi di kebun', { k: .6 }), E(P.geser2, 'tancap', 'gerak', 'patok sudah di tempat lain', { k: .55 }), E(78.3, 'kainS', 'gerak', 'Pak Beni mengangkat bahu', { k: .5 }), E(P.garuk, 'garukS', 'kontak', 'Kepala Dusun menggaruk kepala', { lama: .8 }), E(P.angin[1], 'daun', 'gerak', 'angin melewati rumah kosong', { k: .9 }),
+  ...[0, 1, 2].map(i => E(98.40 + i, 'detikJ', 'kontak', 'jarum detik jam tangan Mada', { k: .9 })), E(P.angin[2], 'deritPintu', 'gerak', 'pintu rumah kosong yang renggang bergerak tertiup angin', { lama: 1.1, k: .38 }), E(P.lutut, 'lututT', 'kontak', 'lutut orang itu jatuh ke tanah'), ...P.isak.map((t, i) => E(t, 'isak', 'gerak', 'bahu orang itu berguncang menangis', { k: i > 2 ? .55 : .8 })), E(P.nyala, 'senterK', 'kontak', 'jempol Mada menekan tombol senter', { k: 1 }), E(P.sapu[0], 'dengungS', 'gerak', 'cahaya senter naik dari patok ke wajah', { k: .5 }), E(P.spanduk, 'kainS', 'gerak', 'spanduk tertiup angin'),
+].sort((a, b) => a.t - b.t);
